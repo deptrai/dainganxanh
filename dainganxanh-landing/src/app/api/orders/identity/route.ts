@@ -76,7 +76,9 @@ export async function POST(req: NextRequest) {
 
     // Trigger contract generation in background (non-blocking) for completed orders
     if (order.status === 'completed') {
-      const baseUrl = process.env.NEXT_PUBLIC_APP_URL || `http://localhost:${process.env.PORT || 3001}`
+      const baseUrl = process.env.NEXT_PUBLIC_APP_URL
+        || process.env.NEXT_PUBLIC_BASE_URL
+        || `http://localhost:${process.env.PORT || 3000}`
       fetch(`${baseUrl}/api/contracts/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-internal-secret': process.env.INTERNAL_API_SECRET || '' },
