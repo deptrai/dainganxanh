@@ -6,7 +6,9 @@ import { notifyAdminApproval, notifyContractFailure } from '@/lib/utils/telegram
 import { revalidatePath } from 'next/cache'
 
 async function triggerContractGeneration(orderId: string, retries = 2) {
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || `http://localhost:${process.env.PORT || 3001}`
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL
+        || process.env.NEXT_PUBLIC_BASE_URL
+        || `http://localhost:${process.env.PORT || 3000}`
     let lastError: string = 'All retries exhausted'
     for (let attempt = 0; attempt <= retries; attempt++) {
         try {
